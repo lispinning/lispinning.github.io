@@ -1,17 +1,31 @@
 # Spinning Study Group of Long Island
 
-Open `index.html` in a browser. The site runs from local files and can be served from the root of a GitHub Pages repository, including a project repository under a subpath.
+Open `index.html` in a browser. Four static pages cover visiting and joining, the calendar, photos, and resources. All four work from local files and under a GitHub Pages project path.
 
-## Editing
+## Calendar
 
-Edit the page fragments in `content/`. Run `python3 scripts/build.py` to rebuild the standalone HTML files at the repository root. The script uses the Python standard library. Keep both the source and generated pages in Git. Shared navigation, page titles, and footers are in the build script. Styles and browser interactions live in `assets/styles/` and `assets/js/`.
+Add future meetings and events to the guild’s Google Calendar (`ssgliweb@gmail.com`). Its public iCalendar feed supplies both the homepage banner and the calendar agenda. The banner shows the first ongoing or upcoming event in Eastern time and skips cancellations.
 
-The homepage features the published December 15, 2026 meeting. To feature another meeting, update the date and details in `content/index.html`, including its ISO-format `data-event-date`, then rebuild. After that date the homepage displays the regular meeting pattern.
+The Google feed’s latest event at migration was in 2024. Seven dates published separately on WordPress for 2026 are preserved in `calendar/published.ics`. Dates published without times are shown without times. Both sources are merged into a single snapshot and calendar download. If a migrated event is moved or renamed in Google Calendar, remove its old entry from the supplement.
 
-## Content
+To refresh the local snapshot, use Python 3.9 or later:
 
-The public pages, gallery, and workshop archives were adapted from the [guild website](https://lispinning.wordpress.com/) in November 2026. The members’ page, membership directory, and Fleece Study 101 use the original password-protected pages. The live calendar, shared folders, and external albums use the guild’s original services.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/calendar-requirements.txt
+.venv/bin/python scripts/sync_calendar.py
+```
 
-The published annual membership fee is $25. The PDF supplied on the original website is dated 2022, so the membership page directs prospective members to the guild for current payment instructions.
+Reload the page after syncing. The public feed needs no API key. The sync expands recurring events from 2021 through the next two full calendar years and writes `assets/calendar/events.js` and `assets/calendar/guild.ics`. A failed fetch leaves the last successful snapshot available.
 
-Guild photographs are from the original website and its [gallery](https://lispinning.wordpress.com/gallery/). The homepage yarn-and-spindle still life was generated for this design. Baskervville and DM Sans are served locally with their licenses in `assets/fonts/`.
+## Editing and future publication
+
+Edit the four HTML fragments in `content/`, then run `python3 scripts/build.py`. Keep the generated pages in Git. Shared layout is in the build script, presentation in `assets/styles/`, and browser interactions in `assets/js/`.
+
+When ready to deploy to GitHub, choose **GitHub Actions** as the repository’s Pages source. The included workflow syncs the calendar and builds the site on pushes to `main`, on an hourly schedule, and on manual runs. It publishes the four pages and public assets. Local files retain their last local sync.
+
+## Sources
+
+The guild information, gallery, archived programs, and downloadable form are from the [original guild site](https://lispinning.wordpress.com/). The members’ page, membership directory, and Fleece Study 101 link to the guild’s password-protected originals. The membership form is dated 2022, so visitors are directed to the guild for current payment instructions.
+
+The homepage still life was generated for this design. Guild photographs come from the original website and its gallery. Baskervville and DM Sans are served locally with their licenses in `assets/fonts/`.

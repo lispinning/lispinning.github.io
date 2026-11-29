@@ -15,16 +15,15 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const band = document.querySelector('.meeting-band-inner');
-const easternToday = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-}).format(new Date());
-if (band && easternToday > band.dataset.eventDate) {
-  band.querySelector('.date-tile').innerHTML = '<span>Wed</span><b>3rd</b>';
-  band.querySelector('.featured-info h2').textContent = 'Monthly guild gathering';
-  band.querySelector('.featured-when span').lastChild.textContent = ' Usually the third Wednesday · 6:30 p.m.';
-  band.querySelector('.featured-when span + span').lastChild.textContent = ' Sachem Public Library, Holbrook';
+function openResourceAtHash() {
+  const section = document.getElementById(location.hash.slice(1));
+  if (section instanceof HTMLDetailsElement) section.open = true;
 }
+openResourceAtHash();
+window.addEventListener('hashchange', openResourceAtHash);
+document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+  if (link.hash === location.hash) openResourceAtHash();
+}));
 
 const photos = [...document.querySelectorAll('.gallery-grid a')];
 if (photos.length && typeof HTMLDialogElement !== 'undefined') {
