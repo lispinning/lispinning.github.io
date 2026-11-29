@@ -42,6 +42,7 @@ def header(slug):
 def footer():
     return f"""<footer class="footer"><div class="wrap simple-footer">{brand()}
     <div><a href="mailto:lispinning@gmail.com">lispinning@gmail.com</a>
+    <a href="assets/documents/ssgli-bylaws.pdf">Bylaws (PDF)</a>
     <a href="https://www.ravelry.com/groups/spinning-study-group-of-long-island">Ravelry</a>
     <a href="https://www.facebook.com/pages/Spinning-Study-Group-of-Long-Island/155662727835986">Facebook</a></div>
     </div></footer>"""

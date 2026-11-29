@@ -4,9 +4,9 @@ Open `index.html` in a browser. The site covers visiting and joining, the calend
 
 ## Calendar
 
-Add future meetings and events to the guild’s Google Calendar (`ssgliweb@gmail.com`). Its public iCalendar feed supplies both the homepage banner and the calendar agenda. The banner shows the first ongoing or upcoming event in Eastern time and skips cancellations.
+Add future meetings and events to the guild’s Google Calendar (`lispinning@gmail.com`). Its public iCalendar feed supplies both the homepage banner and the calendar agenda. The banner shows the first ongoing or upcoming event in Eastern time and skips cancellations.
 
-The Google feed’s latest event at migration was in 2024. Seven dates published separately on WordPress for 2026 are preserved in `calendar/published.ics`. Dates published without times are shown without times. Both sources are merged into a single snapshot. If a migrated event is moved or renamed in Google Calendar, remove its old entry from the supplement.
+The site uses the titles and locations shared by Google Calendar. For events labeled “Busy,” `PUBLISHED_TITLES` in the sync script supplies confirmed names by Google event UID. Other unnamed events appear as “Guild meeting.” The older WordPress dates in `calendar/published.ics` are retained as an archive.
 
 To refresh the local snapshot, use Python 3.9 or later:
 
@@ -16,7 +16,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/sync_calendar.py
 ```
 
-Reload the page after syncing. The public feed needs no API key. The sync expands recurring events from 2021 through the next two full calendar years and writes `assets/calendar/events.js`. A failed fetch leaves the last successful snapshot available.
+Reload the page after syncing. The public feed needs no API key. The sync expands recurring events from 2021 through the next two full calendar years and writes `assets/calendar/events.js`. If Google denies public access or cannot find the calendar, the site shows a contact link for meeting dates. Other fetch failures leave the last snapshot in place.
 
 ## Editing and future publication
 

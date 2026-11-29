@@ -1,7 +1,6 @@
 /* Both the banner and the agenda read the same locally cached calendar. */
 (() => {
   const events = window.guildCalendarEvents;
-  if (!Array.isArray(events)) return;
 
   const zone = 'America/New_York';
   const format = options => new Intl.DateTimeFormat('en-US', {timeZone: zone, ...options});
@@ -13,6 +12,18 @@
   const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'});
   const banner = document.getElementById('next-event');
   const agenda = document.getElementById('upcoming-events');
+
+  if (!Array.isArray(events)) {
+    if (agenda) {
+      const contact = element('a', 'email the guild');
+      contact.href = 'mailto:lispinning@gmail.com';
+      const note = element('p', 'The calendar is currently unavailable. Please ');
+      note.append(contact, ' for the next meeting date.');
+      agenda.replaceChildren(note);
+      document.getElementById('past').hidden = true;
+    }
+    return;
+  }
 
   function startDate(event) {
     return new Date(event.allDay ? event.start + 'T12:00:00Z' : event.start);
