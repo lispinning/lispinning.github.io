@@ -35,10 +35,7 @@ if (photos.length && typeof HTMLDialogElement !== 'undefined') {
   let selected = 0;
   function show(index) {
     selected = (index + photos.length) % photos.length;
-    const photo = photos[selected].querySelector('img');
-    const large = viewer.querySelector('img');
-    large.src = photos[selected].href;
-    large.alt = photo.alt;
+    viewer.querySelector('img').src = photos[selected].href;
     viewer.querySelector('.viewer-count').textContent = (selected + 1) + ' of ' + photos.length;
   }
   photos.forEach((link, index) => link.addEventListener('click', event => {
