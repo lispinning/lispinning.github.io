@@ -26,6 +26,6 @@ When ready to deploy to GitHub, choose **GitHub Actions** as the repository’s 
 
 ## Sources
 
-The guild information, gallery, archived programs, and downloadable form are from the [original guild site](https://lispinning.wordpress.com/). The members’ page, membership directory, and Fleece Study 101 link to the guild’s password-protected originals. The membership form is dated 2022, so visitors are directed to the guild for current payment instructions.
+The guild information, gallery, archived programs, and downloadable form are from the [original guild site](https://lispinning.wordpress.com/). The members’ page and membership directory link to the guild’s password-protected originals. The membership form is dated 2022, so visitors are directed to the guild for current payment instructions.
 
 The homepage still life was generated for this design. Guild photographs come from the original website and its gallery. Baskervville and DM Sans are served locally with their licenses in `assets/fonts/`.
