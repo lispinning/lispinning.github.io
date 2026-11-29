@@ -4,9 +4,7 @@ Open `index.html` in a browser. The site covers visiting and joining, the calend
 
 ## Calendar
 
-Add future meetings and events to the guild’s Google Calendar (`lispinning@gmail.com`). Its public iCalendar feed supplies both the homepage banner and the calendar agenda. The banner shows the first ongoing or upcoming event in Eastern time and skips cancellations.
-
-The site uses the titles and locations shared by Google Calendar. For events labeled “Busy,” `PUBLISHED_TITLES` in the sync script supplies confirmed names by Google event UID. Other unnamed events appear as “Guild meeting.” The older WordPress dates in `calendar/published.ics` are retained as an archive.
+Manage events in the guild’s Google Calendar (`lispinning@gmail.com`). Set a guild event’s visibility to **Public** to show its name, date and location on the site. The homepage banner, agenda and month view all read the same calendar snapshot. The banner shows the first ongoing or upcoming event in Eastern time and skips cancellations.
 
 To refresh the local snapshot, use Python 3.9 or later:
 
@@ -16,13 +14,13 @@ python3 -m venv .venv
 .venv/bin/python scripts/sync_calendar.py
 ```
 
-Reload the page after syncing. The public feed needs no API key. The sync expands recurring events from 2021 through the next two full calendar years and writes `assets/calendar/events.js`. If Google denies public access or cannot find the calendar, the site shows a contact link for meeting dates. Other fetch failures leave the last snapshot in place.
+Reload the page after syncing. The sync updates `assets/calendar/events.js` from Google and keeps completed guild events as history. The initial history came from a guild calendar export after the migration. Google limits the dates in its public feed, so corrections to events that have aged out of the feed also need to be made in the saved history. Future events always come from the current feed. If the fetch fails, the previous snapshot remains available.
 
 ## Editing and future publication
 
 Edit the HTML fragments in `content/`, then run `python3 scripts/build.py`. Keep the generated pages in Git. Shared layout is in the build script, presentation in `assets/styles/`, and browser interactions in `assets/js/`.
 
-When ready to deploy to GitHub, choose **GitHub Actions** as the repository’s Pages source. The included workflow syncs the calendar and builds the site on pushes to `main`, on an hourly schedule, and on manual runs. It publishes the pages and public assets. Local files retain their last local sync.
+The GitHub Actions workflow syncs the calendar and builds the site on pushes to `main`, on an hourly schedule, and on manual runs. It saves changed calendar snapshots to `main` so the next refresh retains the history, then publishes the pages and public assets.
 
 ## Sources
 

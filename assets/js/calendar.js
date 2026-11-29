@@ -36,7 +36,7 @@
       // iCalendar's end date is the first day outside an all-day event.
       const lastDay = new Date(Date.parse(event.end + 'T12:00:00Z') - 86400000);
       if (lastDay > start) return date + ' – ' + shortDate.format(lastDay);
-      return event.timeUnspecified ? date : date + ' · All day';
+      return date + ' · All day';
     }
     const end = new Date(event.end);
     if (end <= start) return date + ' · ' + hour.format(start);
