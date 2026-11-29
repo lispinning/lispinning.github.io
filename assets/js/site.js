@@ -30,7 +30,7 @@ if (photos.length && typeof HTMLDialogElement !== 'undefined') {
   const viewer = document.createElement('dialog');
   viewer.className = 'viewer';
   viewer.setAttribute('aria-label', 'Gallery photo');
-  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count"></span><button type="button" class="viewer-close">Close</button></div><img alt=""><div class="viewer-controls"><button type="button" class="previous">Previous</button><p aria-live="polite"></p><button type="button" class="next">Next</button></div>';
+  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count" aria-live="polite"></span><button type="button" class="viewer-close">Close</button></div><img alt=""><div class="viewer-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>';
   document.body.append(viewer);
   let selected = 0;
   function show(index) {
@@ -39,7 +39,6 @@ if (photos.length && typeof HTMLDialogElement !== 'undefined') {
     const large = viewer.querySelector('img');
     large.src = photos[selected].href;
     large.alt = photo.alt;
-    viewer.querySelector('p').textContent = photo.alt;
     viewer.querySelector('.viewer-count').textContent = (selected + 1) + ' of ' + photos.length;
   }
   photos.forEach((link, index) => link.addEventListener('click', event => {

@@ -108,7 +108,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
 .viewer::backdrop{background:#1e1715da}
 .viewer>img{height:min(68vh,720px);width:100%;object-fit:contain;margin:.4rem auto}
 .viewer-top,.viewer-controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.viewer-top span,.viewer-controls p{font-size:.9rem}
+.viewer-top span{font-size:.9rem}
 .viewer button{background:transparent;border:1px solid #8d8378;color:#fff;padding:.35rem .8rem;border-radius:3px}
 @media(max-width:1030px){
   .wrap{width:calc(100% - 56px)}
@@ -157,7 +157,6 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
   .welcome-layout>img{aspect-ratio:1.8}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
   .viewer-controls{gap:.55rem;flex-wrap:wrap}
-  .viewer-controls p{width:100%;order:3}
   .schedule-list>div{grid-template-columns:minmax(85px,28%) 1fr}
 }
 
