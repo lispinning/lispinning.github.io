@@ -203,3 +203,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
 .month-view td[aria-current]{box-shadow:inset 0 0 0 2px var(--clay)}
 .month-view td a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.79rem}
 .resource-list li,.event-list li{border-bottom:1px solid var(--rule);padding:.65rem 0}
+
+.visit-contact{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.visit-contact .button{margin-top:0}
+.visit-contact span{user-select:all}
