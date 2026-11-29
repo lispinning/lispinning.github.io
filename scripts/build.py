@@ -10,6 +10,7 @@ PAGES = {
     "calendar": ("Calendar", "Programs, meetings, and fiber events from the guild calendar."),
     "gallery": ("Gallery", "Meet the spinners and see the work from meetings, retreats, and demonstrations."),
     "resources": ("Resources", "Guild equipment, spinning guides, member services, and workshop archives."),
+    "board": ("Board", "Officers and email contacts for the Spinning Study Group of Long Island."),
 }
 ICONS = {
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2"/>',
