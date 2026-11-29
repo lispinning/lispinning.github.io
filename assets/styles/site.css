@@ -177,6 +177,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
 .prose .agenda-list{list-style:none;padding:0;margin:0}
 .prose .agenda-event{display:flex;align-items:flex-start;gap:1.05rem;padding:1.1rem 0;margin:0;border-top:1px solid var(--rule);scroll-margin-top:1rem}
 .agenda-event:target{background:var(--linen);border-radius:4px;padding-inline:.75rem}
+#linked-events:not(:has(:target)),#linked-events .agenda-event:not(:target){display:none}
 .prose .agenda-info h3{margin:0 0 .3rem;font-size:1.45rem}
 .prose .agenda-info p,.agenda-info time,.agenda-info a,.agenda-info strong{display:block;margin:0;font-size:.94rem}
 .agenda-info time,.agenda-info p{color:var(--muted)}

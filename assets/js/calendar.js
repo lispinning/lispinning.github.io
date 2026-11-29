@@ -161,6 +161,7 @@
   }
 
   let visibleCount = -1;
+  let renderedDay;
   function render() {
     const now = new Date();
     const today = localDate.format(now);
@@ -169,11 +170,21 @@
       const active = event.allDay ? event.end > today : Date.parse(event.end) > now || Date.parse(event.start) >= now;
       (active ? upcoming : past).push(event);
     }
-    if (upcoming.length === visibleCount) return;
+    if (upcoming.length === visibleCount && today === renderedDay) return;
     visibleCount = upcoming.length;
+    renderedDay = today;
     if (banner) displayBanner(upcoming.find(event => event.status !== 'cancelled'));
     if (!agenda) return;
-    agenda.replaceChildren(upcoming.length ? eventList(upcoming) : element('p', 'No upcoming events are listed. Check back for the next gathering.'));
+    const anniversary = new Date(today + 'T00:00:00Z');
+    anniversary.setUTCFullYear(anniversary.getUTCFullYear() + 1);
+    const cutoff = anniversary.toISOString().slice(0, 10);
+    const comingUp = [], later = [];
+    for (const event of upcoming) {
+      (event.start.slice(0, 10) < cutoff ? comingUp : later).push(event);
+    }
+    agenda.replaceChildren(comingUp.length ? eventList(comingUp) : element('p', 'No events are listed for the next 12 months.'));
+    // Keep individual events reachable from the month grid and bookmarked links.
+    document.getElementById('linked-events').replaceChildren(...later.map(eventRow));
     const pastContainer = document.getElementById('past-events');
     pastContainer.replaceChildren();
     const groups = new Map();
