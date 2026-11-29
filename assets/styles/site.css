@@ -174,7 +174,6 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
 .welcome-layout .archive-year{margin-top:.8rem}
 .calendar-intro{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem}
 .calendar-intro p{margin:0;max-width:65ch}
-.calendar-intro a{white-space:nowrap}
 .prose .agenda-list{list-style:none;padding:0;margin:0}
 .prose .agenda-event{display:flex;align-items:flex-start;gap:1.05rem;padding:1.1rem 0;margin:0;border-top:1px solid var(--rule);scroll-margin-top:1rem}
 .agenda-event:target{background:var(--linen);border-radius:4px;padding-inline:.75rem}
