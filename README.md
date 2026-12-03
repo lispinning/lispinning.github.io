@@ -26,4 +26,4 @@ The GitHub Actions workflow syncs the calendar and builds the site on pushes to 
 
 The guild information, gallery, archived programs, and downloadable form are from the [original guild site](https://lispinning.wordpress.com/). The membership form is dated 2022, so visitors are directed to the guild for current payment instructions.
 
-The homepage still life was generated for this design. Guild photographs come from the original website and its gallery. Baskervville and DM Sans are served locally with their licenses in `assets/fonts/`.
+Guild photographs come from the original website and its gallery. Baskervville and DM Sans are served locally with their licenses in `assets/fonts/`.
