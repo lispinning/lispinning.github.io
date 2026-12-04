@@ -1382,7 +1382,7 @@ window.guildCalendarEvents = [
   },
   {
     "uid": "20261118-lockpop@ssgli",
-    "title": "LOCKPOP discussion and demonstration",
+    "title": "Meeting: LOCKPOP discussion and demonstration",
     "start": "2026-11-18",
     "end": "2026-11-19",
     "allDay": true,
@@ -1402,7 +1402,7 @@ window.guildCalendarEvents = [
   },
   {
     "uid": "14bv5vd6k5cv8pat5bnphhpqrd@google.com",
-    "title": "Holiday gathering and open spin",
+    "title": "Meeting: Holiday gathering and open spin",
     "start": "2026-12-15T18:30:00-05:00",
     "end": "2026-12-15T20:30:00-05:00",
     "allDay": false,
@@ -1411,21 +1411,41 @@ window.guildCalendarEvents = [
     "url": ""
   },
   {
-    "uid": "3ca5d20c-f38a-5109-9a59-3495a8feddac@ssgli",
-    "title": "Form Nominating Committee",
-    "start": "2027-01-20T18:30:00-05:00",
-    "end": "2027-01-20T21:30:00-05:00",
-    "allDay": false,
+    "uid": "a4767d66-bc37-5fd4-87e1-690f8a62d97e@ssgli",
+    "title": "St. Distaff or Rock Day",
+    "start": "2027-01-07",
+    "end": "2027-01-08",
+    "allDay": true,
     "location": "",
     "status": "confirmed",
     "url": ""
   },
   {
+    "uid": "3ca5d20c-f38a-5109-9a59-3495a8feddac@ssgli",
+    "title": "Meeting",
+    "start": "2027-01-20T18:30:00-05:00",
+    "end": "2027-01-20T21:30:00-05:00",
+    "allDay": false,
+    "location": "Sachem Public Library, Room B",
+    "status": "confirmed",
+    "url": ""
+  },
+  {
     "uid": "b01d776a-c4aa-5d6a-ba6d-5830e12f6e7d@ssgli",
-    "title": "Nominating Committee Presents their Slate",
+    "title": "Meeting",
     "start": "2027-02-17T18:30:00-05:00",
     "end": "2027-02-17T21:30:00-05:00",
     "allDay": false,
+    "location": "Sachem Public Library, Room B",
+    "status": "confirmed",
+    "url": ""
+  },
+  {
+    "uid": "3cbd5c56-4fe9-5612-aafe-23487cf4da69@ssgli",
+    "title": "St. Distaff or Rock Day",
+    "start": "2028-01-07",
+    "end": "2028-01-08",
+    "allDay": true,
     "location": "",
     "status": "confirmed",
     "url": ""
