@@ -688,7 +688,7 @@
       ]
     },
     {
-      "name": "2019–2020",
+      "name": "2020",
       "events": [
         {
           "name": "Indigo dyeing on Rhinebeck weekend",
@@ -758,29 +758,9 @@
           ]
         },
         {
-          "name": "More from 2019–2020",
+          "name": "More from 2020",
           "id": "1BoYlL_l8EwYGRdfxkYFJPj370weGcLCj",
           "photos": [
-            {
-              "id": "11_16L5FOg5npJ3OklBUILwlZ7olGCdvV",
-              "width": 1280,
-              "height": 960
-            },
-            {
-              "id": "1nxlDM0md_-D7nRLRrA75UXgeQE-kzYYu",
-              "width": 1280,
-              "height": 960
-            },
-            {
-              "id": "1Dnb7qrnJ11RQn3dgZXrpM2s7a_gx_YDJ",
-              "width": 1280,
-              "height": 1706
-            },
-            {
-              "id": "1ZY6PWDlhvYTYu6y3wdxJ45xcOmEVGuEf",
-              "width": 1280,
-              "height": 934
-            },
             {
               "id": "1BMQq-l3o7a8x27yuBWL4pU8Xmq_W3D8t",
               "width": 1080,
@@ -801,9 +781,19 @@
               "id": "1kfl44s1-q5DUPs8f_ACQP_HngG9M5r8c",
               "width": 3617,
               "height": 2861
+            },
+            {
+              "id": "1ZY6PWDlhvYTYu6y3wdxJ45xcOmEVGuEf",
+              "width": 1280,
+              "height": 934
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "2019",
+      "events": [
         {
           "name": "Holiday gathering (2019)",
           "id": "1bUrRSCV9jysPIafNauOX81BofVTtgF_h",
@@ -817,42 +807,27 @@
               "id": "18r8O-ujKX145ZJNyH-9RE6hbMjRwX5GB",
               "width": 4032,
               "height": 3024
+            },
+            {
+              "id": "11_16L5FOg5npJ3OklBUILwlZ7olGCdvV",
+              "width": 1280,
+              "height": 960
             }
           ]
         },
         {
-          "name": "Artifactsli",
-          "id": "1tZjPU1g8FB0qTPuLNKSczKRTLov6lbkH",
+          "name": "Apple Festival (2019)",
+          "id": "1-EkaqCQYCx_gAXK1Ku2pvX3lxp4w2QQ6",
           "photos": [
             {
-              "id": "0B-0cqSoUVWDOVG5icVNWM3Ftdy00SEZsQnVJckJTVjRaemdF",
-              "key": "0-3dnnEU7GuoavtXIXH0nDLA",
-              "width": 2448,
-              "height": 3264
+              "id": "1nxlDM0md_-D7nRLRrA75UXgeQE-kzYYu",
+              "width": 1280,
+              "height": 960
             },
             {
-              "id": "0B-0cqSoUVWDOd3FSaTBndGlxMl9RLWxYZVJkdl9kOEVMREh3",
-              "key": "0-vJE3-UKFYLzkKQnmY4oDJg",
-              "width": 3264,
-              "height": 2448
-            },
-            {
-              "id": "0B-0cqSoUVWDOLTh6Z2ZjTWVpSVBMTWtsNGdlVDhUQ3BGRVVv",
-              "key": "0-amQJrkNDgNLk8ieffH_VLQ",
-              "width": 3264,
-              "height": 2448
-            },
-            {
-              "id": "0B-0cqSoUVWDOSWRPM0k5NmtsQnNOT1NFTV9Qdk4tWHRsem1j",
-              "key": "0-XlY1F8h3bHeff_p-WhTH0w",
-              "width": 3264,
-              "height": 2448
-            },
-            {
-              "id": "0B-0cqSoUVWDOYnVnVzB3ekFhbUh0WVN5cFVVMFQydG93cmYw",
-              "key": "0-_OLYE43X7dex_9qGebEREw",
-              "width": 3264,
-              "height": 2448
+              "id": "1Dnb7qrnJ11RQn3dgZXrpM2s7a_gx_YDJ",
+              "width": 1280,
+              "height": 1706
             }
           ]
         }
@@ -2260,6 +2235,42 @@
               "id": "1K423vyF5jroQPzxUQsj8IOROJLT96hQB",
               "width": 540,
               "height": 2050
+            }
+          ]
+        },
+        {
+          "name": "Artifactsli",
+          "id": "1tZjPU1g8FB0qTPuLNKSczKRTLov6lbkH",
+          "photos": [
+            {
+              "id": "0B-0cqSoUVWDOVG5icVNWM3Ftdy00SEZsQnVJckJTVjRaemdF",
+              "key": "0-3dnnEU7GuoavtXIXH0nDLA",
+              "width": 2448,
+              "height": 3264
+            },
+            {
+              "id": "0B-0cqSoUVWDOd3FSaTBndGlxMl9RLWxYZVJkdl9kOEVMREh3",
+              "key": "0-vJE3-UKFYLzkKQnmY4oDJg",
+              "width": 3264,
+              "height": 2448
+            },
+            {
+              "id": "0B-0cqSoUVWDOLTh6Z2ZjTWVpSVBMTWtsNGdlVDhUQ3BGRVVv",
+              "key": "0-amQJrkNDgNLk8ieffH_VLQ",
+              "width": 3264,
+              "height": 2448
+            },
+            {
+              "id": "0B-0cqSoUVWDOSWRPM0k5NmtsQnNOT1NFTV9Qdk4tWHRsem1j",
+              "key": "0-XlY1F8h3bHeff_p-WhTH0w",
+              "width": 3264,
+              "height": 2448
+            },
+            {
+              "id": "0B-0cqSoUVWDOYnVnVzB3ekFhbUh0WVN5cFVVMFQydG93cmYw",
+              "key": "0-_OLYE43X7dex_9qGebEREw",
+              "width": 3264,
+              "height": 2448
             }
           ]
         }
