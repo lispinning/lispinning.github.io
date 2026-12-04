@@ -25,19 +25,35 @@ document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener(
   if (link.hash === location.hash) openResourceAtHash();
 }));
 
-const photos = [...document.querySelectorAll('.gallery-grid a')];
-if (photos.length && typeof HTMLDialogElement !== 'undefined') {
+function enableViewer(photos) {
+  if (!photos.length || typeof HTMLDialogElement === 'undefined') return;
   const viewer = document.createElement('dialog');
   viewer.className = 'viewer';
   viewer.setAttribute('aria-label', 'Gallery photo');
-  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count" aria-live="polite"></span><a class="viewer-credit" hidden>Photo by ann on Flickr</a><button type="button" class="viewer-close">Close</button></div><img alt=""><div class="viewer-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>';
+  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count" aria-live="polite"></span><a class="viewer-credit" hidden>Photo by ann on Flickr</a><button type="button" class="viewer-close">Close</button></div><div class="viewer-image"></div><div class="viewer-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>';
   document.body.append(viewer);
   const credit = viewer.querySelector('.viewer-credit');
+  const stage = viewer.querySelector('.viewer-image');
   let selected = 0;
   function show(index) {
     selected = (index + photos.length) % photos.length;
     const photo = photos[selected];
-    viewer.querySelector('img').src = photo.href;
+    const image = new Image();
+    image.alt = '';
+    image.hidden = true;
+    const message = document.createElement('span');
+    message.textContent = 'Loading photo…';
+    message.setAttribute('role', 'status');
+    // Each selection owns its image and message, even if requests finish out of order.
+    stage.replaceChildren(message, image);
+    image.addEventListener('load', () => {
+      message.remove();
+      image.hidden = false;
+    }, { once: true });
+    image.addEventListener('error', () => {
+      message.textContent = 'This photo could not be loaded.';
+    }, { once: true });
+    image.src = photo.href;
     credit.hidden = !photo.dataset.source;
     if (photo.dataset.source) credit.href = photo.dataset.source;
     else credit.removeAttribute('href');
@@ -60,3 +76,5 @@ if (photos.length && typeof HTMLDialogElement !== 'undefined') {
     if (event.target === viewer) viewer.close();
   });
 }
+
+enableViewer([...document.querySelectorAll('.gallery-grid a')]);

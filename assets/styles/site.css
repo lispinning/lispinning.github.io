@@ -106,7 +106,8 @@ figcaption{font-size:.86rem;color:var(--muted);margin:.5rem 0}
 .gallery-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .viewer{background:#25221f;color:white;border:0;border-radius:7px;padding:.8rem 1rem;width:min(95vw,1100px);max-height:95dvh}
 .viewer::backdrop{background:#1e1715da}
-.viewer>img{height:min(68vh,720px);width:100%;object-fit:contain;margin:.4rem auto}
+.viewer-image{height:min(68vh,720px);width:100%;display:grid;place-items:center;margin:.4rem auto}
+.viewer-image img{height:100%;width:100%;object-fit:contain;min-height:0}
 .viewer-top,.viewer-controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .viewer-top span{font-size:.9rem}
 .viewer-credit{color:inherit;font-size:.9rem}
