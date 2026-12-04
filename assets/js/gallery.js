@@ -2,34 +2,18 @@
 const galleryFeed = 'https://script.google.com/macros/s/AKfycbxQKQ3UOKgDWYNiORTMoR-RZ755_HlulxYlpupU9L-1BqkkC94utPr_9q_MW69anQHU1g/exec';
 const gallery = document.querySelector('#drive-gallery');
 
-function loadGallery() {
-  return new Promise((resolve, reject) => {
-    const url = new URL(galleryFeed);
-    url.searchParams.set('callback', 'ssgliGalleryLoaded');
-    const script = document.createElement('script');
-    const timer = setTimeout(fail, 90000);
-    function cleanup() {
-      clearTimeout(timer);
-      script.onerror = null;
-      script.onload = null;
-      script.remove();
-      window.ssgliGalleryLoaded = () => {};
-    }
-    function fail() {
-      cleanup();
-      reject(new Error('Could not load the Drive gallery'));
-    }
-    window.ssgliGalleryLoaded = payload => {
-      if (document.currentScript !== script) return;
-      if (!Array.isArray(payload?.years)) return fail();
-      cleanup();
-      resolve(payload);
-    };
-    script.onerror = fail;
-    script.onload = () => { if (script.isConnected) fail(); };
-    script.src = url.href;
-    document.head.append(script);
-  });
+async function loadGallery() {
+  const request = new AbortController();
+  const timeout = setTimeout(() => request.abort(), 45000);
+  try {
+    const response = await fetch(galleryFeed, { credentials: 'omit', signal: request.signal });
+    if (!response.ok) throw new Error('Google returned HTTP ' + response.status);
+    const payload = await response.json();
+    if (!Array.isArray(payload?.years)) throw new Error('Google returned no gallery data');
+    return payload;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function element(tag, text) {
@@ -108,7 +92,7 @@ function renderGallery(years) {
   jump.replaceChildren(links);
   gallery.querySelector('#gallery-years').replaceChildren(sections);
   jump.hidden = !years.length;
-  enableViewer(photos);
+  if (typeof enableViewer === 'function') enableViewer(photos);
   if (location.hash.startsWith('#gallery-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
@@ -117,16 +101,33 @@ async function startGallery() {
   const fallback = gallery.querySelector('#gallery-fallback');
   const retry = gallery.querySelector('#gallery-retry');
   retry.hidden = true;
+  status.hidden = false;
   status.textContent = 'Loading photos…';
+  let payload;
   try {
-    const { years, descriptionsMissing } = await loadGallery();
+    payload = await loadGallery();
+  } catch {
+    status.textContent = 'Trying Google Drive again…';
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      payload = await loadGallery();
+    } catch (error) {
+      console.warn('Gallery request failed', error);
+      status.textContent = 'The gallery could not load from Google Drive.';
+      retry.hidden = false;
+      return;
+    }
+  }
+  try {
+    const { years, descriptionsMissing } = payload;
     renderGallery(years);
     if (descriptionsMissing) status.textContent = 'Some folder descriptions could not be loaded.';
     else if (!years.length) status.textContent = 'There are no published albums yet.';
     else status.hidden = true;
     fallback.hidden = !descriptionsMissing && years.length > 0;
-  } catch {
-    status.textContent = 'The gallery could not load from Google Drive.';
+  } catch (error) {
+    console.warn('Gallery display failed', error);
+    status.textContent = 'The photos could not be displayed.';
     retry.hidden = false;
   }
 }

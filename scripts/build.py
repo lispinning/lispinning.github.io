@@ -1,5 +1,6 @@
 """Build the static pages from the shared layout and content fragments."""
 from html import escape
+from hashlib import sha256
 from pathlib import Path
 import re
 
@@ -60,17 +61,21 @@ def build(slug):
         else:
             content = f'<div class="wrap reading-page prose">{content}</div>'
         content = heading + content
+    site_script = "assets/js/site.js"
     page_scripts = ""
     if slug in ("index", "calendar"):
         page_scripts = '<script src="assets/calendar/events.js" defer></script><script src="assets/js/calendar.js" defer></script>'
     elif slug == "gallery":
-        page_scripts = '<script src="assets/js/gallery.js" defer></script>'
+        gallery_script = "assets/js/gallery.js"
+        revision = sha256((ROOT / site_script).read_bytes() + (ROOT / gallery_script).read_bytes()).hexdigest()[:12]
+        site_script += f"?v={revision}"
+        page_scripts = f'<script src="{gallery_script}?v={revision}" defer></script>'
     doc_title = GUILD if slug == "index" else f"{title} | {GUILD}"
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(doc_title)}</title><meta name="description" content="{escape(description)}">
 <meta name="theme-color" content="#62333c"><link rel="icon" href="assets/wheel.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles/site.css"><script src="assets/js/site.js" defer></script>{page_scripts}</head>
+<link rel="stylesheet" href="assets/styles/site.css"><script src="{site_script}" defer></script>{page_scripts}</head>
 <body>{header(slug)}<main id="main">{content}</main>{footer()}</body></html>
 """
     (ROOT / f"{slug}.html").write_text(doc, encoding="utf-8")
