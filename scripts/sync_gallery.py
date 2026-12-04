@@ -9,7 +9,7 @@ import re
 
 PICTURES = {"id": "0B-0cqSoUVWDObmFfb2hDN3Rsbmc", "key": "0-z_IF7DKQJbI-3VQwrq68HQ"}
 SNAPSHOT = Path(__file__).resolve().parents[1] / "content/gallery.json"
-YEAR = re.compile(r"(?:19|20)\d{2}(?:[-–](?:19|20)\d{2})?|Earlier photos")
+YEAR = re.compile(r"(?:19|20)\d{2}(?:[-–](?:19|20)\d{2})?")
 
 
 def listing(folder):
@@ -46,7 +46,7 @@ def photo_ids(snapshot):
 
 def sync(previous):
     years = [f for f in listing(PICTURES) if f["folder"] and YEAR.fullmatch(f["name"])]
-    years.sort(key=lambda f: int(f["name"][:4]) if f["name"][:4].isdigit() else 0, reverse=True)
+    years.sort(key=lambda f: int(f["name"][:4]), reverse=True)
     old_events = {}
     old_photos = {}
     for year in previous["years"]:

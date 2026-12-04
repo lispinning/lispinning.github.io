@@ -20,6 +20,8 @@ Reload the page after syncing. The sync updates `assets/calendar/events.js` from
 
 Add photos to the event folder inside the appropriate year in the guild’s [Pictures folder](https://drive.google.com/drive/folders/0B-0cqSoUVWDObmFfb2hDN3Rsbmc?resourcekey=0-z_IF7DKQJbI-3VQwrq68HQ). Gallery photos and folders must be viewable by anyone with the link. The hourly build reads that folder structure and serves thumbnails and full-size views from Drive. A failed folder lookup leaves the last successful snapshot available.
 
+Only year and year-range folders are published. Keep other images in `Pictures/other photos (not published)`.
+
 Run `python3 scripts/sync_gallery.py` followed by `python3 scripts/build.py` to refresh a local copy. The snapshot in `content/gallery.json` also stores the established photo order, event introductions, Flickr credits, and IDs of duplicate files omitted from the public gallery.
 
 ## Editing and future publication

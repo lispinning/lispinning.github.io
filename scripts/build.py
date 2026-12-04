@@ -5,6 +5,8 @@ from urllib.parse import urlencode
 import json
 import re
 
+from sync_gallery import YEAR
+
 ROOT = Path(__file__).resolve().parents[1]
 GUILD = "Spinning Study Group of Long Island"
 PAGES = {
@@ -55,8 +57,10 @@ def gallery(fragment):
     links, sections = [], []
     number = 0
     for year in snapshot["years"]:
+        if not YEAR.fullmatch(year["name"]):
+            continue
         name = escape(year["name"])
-        slug = "earlier" if name == "Earlier photos" else name.replace("–", "-")
+        slug = name.replace("–", "-")
         links.append(f'  <a href="#gallery-{slug}">{name}</a>')
         parts = [f'<section id="gallery-{slug}" aria-labelledby="year-{slug}">\n<h2 id="year-{slug}">{name}</h2>']
         for event in year["events"]:
