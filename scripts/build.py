@@ -1,11 +1,8 @@
 """Build the static pages from the shared layout and content fragments."""
 from html import escape
 from pathlib import Path
-from urllib.parse import urlencode
-import json
 import re
 
-from sync_gallery import YEAR
 
 ROOT = Path(__file__).resolve().parents[1]
 GUILD = "Spinning Study Group of Long Island"
@@ -52,50 +49,9 @@ def footer():
     </div></footer>"""
 
 
-def gallery(fragment):
-    snapshot = json.loads((ROOT / "content/gallery.json").read_text())
-    links, sections = [], []
-    number = 0
-    for year in snapshot["years"]:
-        if not YEAR.fullmatch(year["name"]):
-            continue
-        name = escape(year["name"])
-        slug = name.replace("–", "-")
-        links.append(f'  <a href="#gallery-{slug}">{name}</a>')
-        parts = [f'<section id="gallery-{slug}" aria-labelledby="year-{slug}">\n<h2 id="year-{slug}">{name}</h2>']
-        for event in year["events"]:
-            parts.append(f'<h3>{escape(event["name"])}</h3>')
-            if event.get("intro"):
-                parts.append(event["intro"])
-            cards = []
-            for photo in event["photos"]:
-                number += 1
-                width = photo.get("width", 4096)
-                full = drive_image(photo, width)
-                thumb = drive_image(photo, min(640, width))
-                dimensions = f' width="{width}" height="{photo["height"]}"' if "height" in photo else ""
-                source = f' data-source="{escape(photo["source"], quote=True)}"' if "source" in photo else ""
-                cards.append(f'  <a href="{full}"{source} aria-label="Open photo {number}"><img src="{thumb}"{dimensions} loading="lazy" decoding="async" alt=""></a>')
-            if cards:
-                parts.append('<div class="gallery-grid">\n' + '\n'.join(cards) + '\n</div>')
-            if event.get("after"):
-                parts.append(event["after"])
-        sections.append('\n'.join(parts) + '\n</section>')
-    return fragment.replace("{{year_links}}", '\n'.join(links)).replace("{{year_sections}}", '\n\n'.join(sections))
-
-
-def drive_image(photo, width):
-    params = {"id": photo["id"], "sz": f"w{width}"}
-    if photo.get("key"):
-        params["resourcekey"] = photo["key"]
-    return "https://drive.google.com/thumbnail?" + escape(urlencode(params))
-
-
 def build(slug):
     title, description = PAGES[slug]
     fragment = (ROOT / "content" / f"{slug}.html").read_text(encoding="utf-8")
-    if slug == "gallery":
-        fragment = gallery(fragment)
     content = re.sub(r'\{\{icon:(\w+)\}\}', lambda m: icon(m[1]), fragment)
     if slug != "index":
         heading = f'<header class="page-heading"><div class="wrap"><h1>{escape(title)}</h1></div></header>'
@@ -104,15 +60,17 @@ def build(slug):
         else:
             content = f'<div class="wrap reading-page prose">{content}</div>'
         content = heading + content
-    calendar_scripts = ""
+    page_scripts = ""
     if slug in ("index", "calendar"):
-        calendar_scripts = '<script src="assets/calendar/events.js" defer></script><script src="assets/js/calendar.js" defer></script>'
+        page_scripts = '<script src="assets/calendar/events.js" defer></script><script src="assets/js/calendar.js" defer></script>'
+    elif slug == "gallery":
+        page_scripts = '<script src="assets/js/gallery.js" defer></script>'
     doc_title = GUILD if slug == "index" else f"{title} | {GUILD}"
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(doc_title)}</title><meta name="description" content="{escape(description)}">
 <meta name="theme-color" content="#62333c"><link rel="icon" href="assets/wheel.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles/site.css"><script src="assets/js/site.js" defer></script>{calendar_scripts}</head>
+<link rel="stylesheet" href="assets/styles/site.css"><script src="assets/js/site.js" defer></script>{page_scripts}</head>
 <body>{header(slug)}<main id="main">{content}</main>{footer()}</body></html>
 """
     (ROOT / f"{slug}.html").write_text(doc, encoding="utf-8")

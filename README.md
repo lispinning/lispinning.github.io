@@ -18,17 +18,17 @@ Reload the page after syncing. The sync updates `assets/calendar/events.js` from
 
 ## Gallery
 
-Add photos to the event folder inside the appropriate year in the guild’s [Pictures folder](https://drive.google.com/drive/folders/0B-0cqSoUVWDObmFfb2hDN3Rsbmc?resourcekey=0-z_IF7DKQJbI-3VQwrq68HQ). Gallery photos and folders must be viewable by anyone with the link. The hourly build reads that folder structure and serves thumbnails and full-size views from Drive. A failed folder lookup leaves the last successful snapshot available.
+Manage the gallery in the guild’s [Pictures folder](https://drive.google.com/drive/folders/0B-0cqSoUVWDObmFfb2hDN3Rsbmc?resourcekey=0-z_IF7DKQJbI-3VQwrq68HQ). Create a year folder such as `2026`, then an event folder inside it and add the photos there. The gallery reads those folders from Google Drive each time a visitor opens the page. Make published folders and photos viewable by anyone with the link.
 
-Only year and year-range folders are published. Keep other images in `Pictures/other photos (not published)`.
+To describe a year or event, add or edit `description.txt` in that folder. Use plain text, blank lines between paragraphs, and full URLs for links. The gallery also accepts a differently named text file when it is the folder’s only `.txt` file. Keep unpublished images in `Pictures/other photos (not published)`.
 
-Run `python3 scripts/sync_gallery.py` followed by `python3 scripts/build.py` to refresh a local copy. The snapshot in `content/gallery.json` also stores the established photo order, event introductions, Flickr credits, and IDs of duplicate files omitted from the public gallery.
+The [guild’s gallery reader](https://script.google.com/home/projects/1e6ggIS33X9cEb_mV7wQ85P-52AzbCPGwBz9LQ7C0A5kEATX4UtFeEa65/edit) reads the public folders when the page loads. Changes to photos and descriptions are managed entirely in Drive.
 
 ## Editing and future publication
 
 Edit the HTML fragments in `content/`, then run `python3 scripts/build.py`. Keep the generated pages in Git. Shared layout is in the build script, presentation in `assets/styles/`, and browser interactions in `assets/js/`.
 
-The GitHub Actions workflow syncs the calendar and gallery on pushes to `main`, on an hourly schedule, and on manual runs. It saves updated snapshots to `main` and publishes the generated pages.
+The GitHub Actions workflow syncs the calendar on pushes to `main`, on an hourly schedule, and on manual runs. It saves the updated calendar snapshot to `main` and publishes the generated pages.
 
 ## Sources
 

@@ -26,14 +26,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r scripts/calendar-requirements.txt
       - run: python scripts/sync_calendar.py
-      - name: Refresh gallery from Google Drive
-        continue-on-error: true
-        run: python scripts/sync_gallery.py
       - run: python scripts/build.py
-      - name: Save the calendar and gallery snapshots
+      - name: Save the calendar snapshot
         if: github.ref == 'refs/heads/main'
         run: |
-          git add -- assets/calendar/events.js content/gallery.json gallery.html
+          git add -- assets/calendar/events.js
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh guild website data"
             git push origin HEAD:main
