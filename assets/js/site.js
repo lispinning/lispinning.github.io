@@ -25,8 +25,9 @@ document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener(
   if (link.hash === location.hash) openResourceAtHash();
 }));
 
-function enableViewer(photos) {
-  if (!photos.length || typeof HTMLDialogElement === 'undefined') return;
+function enableViewer() {
+  const root = document.querySelector('#drive-gallery') || document.querySelector('.gallery-body');
+  if (!root || typeof HTMLDialogElement === 'undefined' || document.querySelector('dialog.viewer')) return;
   const viewer = document.createElement('dialog');
   viewer.className = 'viewer';
   viewer.setAttribute('aria-label', 'Gallery photo');
@@ -34,10 +35,21 @@ function enableViewer(photos) {
   document.body.append(viewer);
   const credit = viewer.querySelector('.viewer-credit');
   const stage = viewer.querySelector('.viewer-image');
-  let selected = 0;
-  function show(index) {
-    selected = (index + photos.length) % photos.length;
-    const photo = photos[selected];
+  let photos = [];
+  let selected;
+  function updateCount() {
+    viewer.querySelector('.viewer-count').textContent = (photos.indexOf(selected) + 1) + ' of ' + photos.length;
+  }
+  function refresh() {
+    photos = [...root.querySelectorAll('.gallery-grid a')];
+    photos.forEach((link, index) => link.setAttribute('aria-label', 'Open photo ' + (index + 1)));
+    if (viewer.open) updateCount();
+  }
+  root.addEventListener('galleryupdate', refresh);
+  refresh();
+
+  function show(photo) {
+    selected = photo;
     const image = new Image();
     image.alt = '';
     image.hidden = true;
@@ -57,24 +69,30 @@ function enableViewer(photos) {
     credit.hidden = !photo.dataset.source;
     if (photo.dataset.source) credit.href = photo.dataset.source;
     else credit.removeAttribute('href');
-    viewer.querySelector('.viewer-count').textContent = (selected + 1) + ' of ' + photos.length;
+    updateCount();
   }
-  photos.forEach((link, index) => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  function step(delta) {
+    const index = (photos.indexOf(selected) + delta + photos.length) % photos.length;
+    show(photos[index]);
+  }
+  root.addEventListener('click', event => {
+    const link = event.target.closest('.gallery-grid a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!photos.includes(link)) refresh();
     event.preventDefault();
-    show(index);
+    show(link);
     viewer.showModal();
-  }));
+  });
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-  viewer.querySelector('.previous').addEventListener('click', () => show(selected - 1));
-  viewer.querySelector('.next').addEventListener('click', () => show(selected + 1));
+  viewer.querySelector('.previous').addEventListener('click', () => step(-1));
+  viewer.querySelector('.next').addEventListener('click', () => step(1));
   viewer.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') show(selected - 1);
-    if (event.key === 'ArrowRight') show(selected + 1);
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
   });
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
 }
 
-enableViewer([...document.querySelectorAll('.gallery-grid a')]);
+enableViewer();

@@ -22,7 +22,7 @@ Manage the gallery in the guild’s [Pictures folder](https://drive.google.com/d
 
 To describe a year or event, add or edit `description.txt` in that folder. Use plain text, blank lines between paragraphs, and full URLs for links. The gallery also accepts a differently named text file when it is the folder’s only `.txt` file. Keep unpublished images in `Pictures/other photos (not published)`.
 
-The [guild’s gallery reader](https://script.google.com/home/projects/1e6ggIS33X9cEb_mV7wQ85P-52AzbCPGwBz9LQ7C0A5kEATX4UtFeEa65/edit) reads the public folders when the page loads. Changes to photos and descriptions are managed entirely in Drive.
+The gallery reads the newest year first, then loads older years in the background. Manage photos and descriptions entirely in Drive. If you edit `scripts/gallery_feed.gs`, publish a new version of the existing [guild gallery reader deployment](https://script.google.com/home/projects/1e6ggIS33X9cEb_mV7wQ85P-52AzbCPGwBz9LQ7C0A5kEATX4UtFeEa65/edit).
 
 ## Editing and future publication
 
