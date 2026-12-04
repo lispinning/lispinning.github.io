@@ -30,12 +30,17 @@ if (photos.length && typeof HTMLDialogElement !== 'undefined') {
   const viewer = document.createElement('dialog');
   viewer.className = 'viewer';
   viewer.setAttribute('aria-label', 'Gallery photo');
-  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count" aria-live="polite"></span><button type="button" class="viewer-close">Close</button></div><img alt=""><div class="viewer-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>';
+  viewer.innerHTML = '<div class="viewer-top"><span class="viewer-count" aria-live="polite"></span><a class="viewer-credit" hidden>Photo by ann on Flickr</a><button type="button" class="viewer-close">Close</button></div><img alt=""><div class="viewer-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>';
   document.body.append(viewer);
+  const credit = viewer.querySelector('.viewer-credit');
   let selected = 0;
   function show(index) {
     selected = (index + photos.length) % photos.length;
-    viewer.querySelector('img').src = photos[selected].href;
+    const photo = photos[selected];
+    viewer.querySelector('img').src = photo.href;
+    credit.hidden = !photo.dataset.source;
+    if (photo.dataset.source) credit.href = photo.dataset.source;
+    else credit.removeAttribute('href');
     viewer.querySelector('.viewer-count').textContent = (selected + 1) + ' of ' + photos.length;
   }
   photos.forEach((link, index) => link.addEventListener('click', event => {
